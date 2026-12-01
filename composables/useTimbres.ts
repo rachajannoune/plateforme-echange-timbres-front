@@ -109,7 +109,8 @@ export function useMesTimbres(
         {
             headers,
             query: parametres,
-            credentials: 'include'
+            credentials: 'include',
+            key: 'mes-timbres'
         }
     )
 
@@ -118,5 +119,29 @@ export function useMesTimbres(
         status,
         error,
         refresh
+    }
+}
+
+
+// POST /api/timbres
+export function useCreerTimbre() {
+    const config = useRuntimeConfig()
+    const baseURL = config.public.apiBase
+
+    async function creerTimbre(donnees: FormData) {
+        const reponse = await $fetch(
+            `${baseURL}/api/timbres`,
+            {
+                method: 'POST',
+                body: donnees,
+                credentials: 'include',
+            }
+        )
+
+        return reponse
+    }
+
+    return {
+        creerTimbre,
     }
 }
