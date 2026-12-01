@@ -166,91 +166,57 @@ const totalPages = computed(() => {
 
             <template v-else-if="status === 'success'">
                 <div v-if="data && data.total === 0" class="px-2 pt-3 pb-8 text-center">
-                    <div v-if="!filtres.statut" aria-hidden="true"
-                        class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FFF5BF] text-[#16296B]">
-                        <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="4" y="3" width="16" height="18" rx="2" />
-                            <path d="M8 8h8M12 11v6M9 14h6" />
-                        </svg>
-                    </div>
+                    <div v-if="data && data.total === 0" class="px-2 py-6 sm:py-10">
+                        <div v-if="filtres.statut"
+                            class="rounded-2xl border border-dashed border-[#DDD7CA] bg-white px-6 py-10 text-center">
+                            <h2 class="text-xl font-bold text-[#16223D]">
+                                Aucun timbre ne correspond à ce statut
+                            </h2>
 
-                    <h2 class="font-display text-2xl font-extrabold text-[#16223D]">
-                        {{
-                            filtres.statut
-                                ? 'Aucun timbre ne correspond à ce statut'
-                                : 'Votre collection commence ici'
-                        }}
-                    </h2>
+                            <p class="mt-3 text-sm text-[#717A8B]">
+                                Essayez un autre statut ou sélectionnez Tous.
+                            </p>
+                        </div>
 
-                    <p class="mx-auto mt-3 max-w-lg text-sm leading-6 text-[#717A8B]">
-                        {{
-                            filtres.statut
-                                ? 'Essayez un autre statut ou sélectionnez Tous.'
-                                : 'Votre collection est vide.'
-                        }}
-                    </p>
-
-                    <div v-if="!filtres.statut" class="mx-auto mt-8 grid max-w-3xl gap-5 text-left sm:grid-cols-2">
-                        <article
-                            class="flex flex-col rounded-2xl border border-[#E4DED3] bg-white p-6 shadow-sm transition hover:shadow-md">
+                        <div v-else
+                            class="mx-auto max-w-xl rounded-3xl border border-[#E4DED3] bg-white px-6 py-10 text-center shadow-sm sm:px-10">
                             <div aria-hidden="true"
-                                class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-[#1A4FB0]">
-                                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FFF5BF] text-[#16296B]">
+                                <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="m3 9 2-5h14l2 5M3 9h18M5 9v11h14V9" />
-                                    <path d="M9 20v-6h6v6" />
+                                    <rect x="4" y="3" width="16" height="18" rx="2" />
+                                    <path d="M12 8v8M8 12h8" />
                                 </svg>
                             </div>
 
-                            <h3 class="font-display text-lg font-bold text-[#16223D]">
-                                Acheter un vrai timbre
-                            </h3>
+                            <h2 class="font-display text-2xl font-extrabold text-[#16223D]">
+                                Votre collection commence ici
+                            </h2>
 
-                            <p class="mt-3 text-sm leading-6 text-[#717A8B]">
-                                Découvrez les timbres de collection dans la boutique La Poste.
-                                Revenez ensuite numériser ceux que vous avez acquis.
+                            <p class="mx-auto mt-3 max-w-sm text-sm leading-6 text-[#717A8B]">
+                                Photographiez votre timbre recto et verso,
+                                puis créez sa fiche.
                             </p>
 
-                            <div class="mt-auto pt-6">
-                                <a href="https://www.laposte.fr/c/timbres-philatelie" target="_blank"
+                            <NuxtLink to="/collection/ajouter"
+                                class="mt-7 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#FFCD00] px-6 py-3 text-sm font-bold text-[#16223D] transition hover:bg-[#F4C400] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#16296B] sm:w-auto">
+                                Ajouter mon premier timbre
+                            </NuxtLink>
+
+                            <div class="mt-8 border-t border-[#EEE9DF] pt-5">
+                                <p class="text-sm text-[#717A8B]">
+                                    Pas encore de timbre ?
+                                </p>
+
+                                <a href="https://www.laposte.fr/boutique/u/produits-collectionneurs" target="_blank"
                                     rel="noopener noreferrer"
-                                    class="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#DDD7CA] px-4 py-3 text-sm font-bold text-[#16296B] transition hover:border-[#1A4FB0] hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#16296B]">
-                                    Ouvrir la boutique
+                                    class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#1A4FB0] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#16296B]">
+                                    Découvrez la boutique La Poste
                                     <span aria-hidden="true">↗</span>
                                     <span class="sr-only">(nouvel onglet)</span>
                                 </a>
                             </div>
-                        </article>
-
-                        <article
-                            class="flex flex-col rounded-2xl border border-[#E6D68A] bg-white p-6 shadow-sm transition hover:shadow-md">
-                            <div aria-hidden="true"
-                                class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFF5BF] text-[#16296B]">
-                                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M8 5 6 8H3v12h18V8h-3l-2-3Z" />
-                                    <circle cx="12" cy="13" r="4" />
-                                </svg>
-                            </div>
-
-                            <h3 class="font-display text-lg font-bold text-[#16223D]">
-                                Déposer un timbre que je possède
-                            </h3>
-
-                            <p class="mt-3 text-sm leading-6 text-[#717A8B]">
-                                Ajoutez les photos recto et verso de votre timbre, puis renseignez
-                                son état et ses caractéristiques pour créer sa fiche.
-                            </p>
-
-                            <div class="mt-auto pt-6">
-                                <NuxtLink to="/collection/ajouter"
-                                    class="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#FFCD00] px-4 py-3 text-sm font-bold text-[#16223D] transition hover:bg-[#F4C400] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#16296B]">
-                                    Déposer mon premier timbre
-                                    <span aria-hidden="true">→</span>
-                                </NuxtLink>
-                            </div>
-                        </article>
+                        </div>
                     </div>
                 </div>
 
