@@ -1,4 +1,5 @@
 import type {
+    EtatTimbre,
     RareteTimbre,
     StatutTimbre,
     Timbre,
@@ -34,7 +35,29 @@ interface ParametresMesTimbres {
     taille?: number
     statut?: StatutTimbre
 }
+interface DonneesModificationTimbre {
+    titre?: string
+    theme?: string
+    pays?: string
+    annee?: number
+    valeurFaciale?: string
+    coteEstimee?: number
+    couleurImpression?: string
+    rarete?: RareteTimbre
+    etat?: EtatTimbre
+    referenceCatalogue?: string | null
 
+}
+interface ReponseModificationTimbre {
+    code: number
+    message: string
+    details: Omit<Timbre, 'proprietaire' | 'photos'> | null
+}
+interface ReponseSuppressionTimbre {
+    code: number
+    message: string
+    details: null
+}
 //GET /api/timbres
 
 export function useTimbres(
@@ -70,24 +93,16 @@ export function useTimbres(
 
 export function useTimbre(id: string) {
     const config = useRuntimeConfig()
-
     const baseURL = config.public.apiBase
+    const headers = useRequestHeaders(['cookie'])
 
-    const {
-        data,
-        status,
-        error,
-        refresh
-    } = useFetch<Timbre>(
+    return useFetch<Timbre>(
         `${baseURL}/api/timbres/${id}`,
+        {
+            headers,
+            credentials: 'include',
+        }
     )
-
-    return {
-        data,
-        status,
-        error,
-        refresh
-    }
 }
 //GET /api/moi/timbres
 
@@ -143,5 +158,54 @@ export function useCreerTimbre() {
 
     return {
         creerTimbre,
+    }
+}
+
+
+
+// PATCH /api/timbres/:id
+export function useModifierTimbre() {
+    const config = useRuntimeConfig()
+    const baseURL = config.public.apiBase
+
+    async function modifierTimbre(
+        id: string,
+        donnees: DonneesModificationTimbre
+    ) {
+        const reponse = await $fetch<ReponseModificationTimbre>(
+            `${baseURL}/api/timbres/${id}`,
+            {
+                method: 'PATCH',
+                body: donnees,
+                credentials: 'include',
+            }
+        )
+
+        return reponse
+    }
+
+    return {
+        modifierTimbre,
+    }
+}
+// DELETE /api/timbres/:id
+export function useSupprimerTimbre() {
+    const config = useRuntimeConfig()
+    const baseURL = config.public.apiBase
+
+    async function supprimerTimbre(id: string) {
+        const reponse = await $fetch<ReponseSuppressionTimbre>(
+            `${baseURL}/api/timbres/${id}`,
+            {
+                method: 'DELETE',
+                credentials: 'include',
+            }
+        )
+
+        return reponse
+    }
+
+    return {
+        supprimerTimbre,
     }
 }
