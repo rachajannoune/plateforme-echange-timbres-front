@@ -29,7 +29,12 @@ const estMonTimbre = computed(() => {
 
     return auth.utilisateur.id === data.value.proprietaireId
 })
-
+const peutModifier = computed(() => {
+    return estMonTimbre.value && (
+        data.value?.statut === 'DISPONIBLE' ||
+        data.value?.statut === 'SUSPENDU'
+    )
+})
 useSeoMeta({
     title: () =>
         data.value
@@ -265,7 +270,10 @@ useSeoMeta({
                                 ⇆
                                 Proposer un échange
                             </button>
-
+                            <NuxtLink v-if="peutModifier" :to="`/collection/${data.id}/modifier`"
+                                class="flex w-full items-center justify-center rounded-xl bg-[#FFCD00] px-5 py-3.5 text-sm font-extrabold text-[#16223D] transition hover:bg-[#F4C400] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16296B]">
+                                Modifier mon timbre
+                            </NuxtLink>
                             <NuxtLink :to="vientDeCollection ? '/collection' : '/'"
                                 class="mt-3 flex w-full items-center justify-center rounded-xl border border-[#DDD7CA] bg-white px-5 py-3 text-sm font-bold text-[#16296B] transition hover:border-[#1A4FB0] hover:bg-blue-50">
                                 {{ vientDeCollection ? 'Retour à ma collection' : 'Retour au catalogue' }}
