@@ -3,6 +3,7 @@ import type { FaceTimbre, Timbre } from '~/types/timbre'
 
 const props = defineProps<{
     timbre: Timbre
+    compact?: boolean
 }>()
 const config = useRuntimeConfig()
 const baseURL = config.public.apiBase
@@ -43,12 +44,18 @@ function selectionnerFace(face: FaceTimbre): void {
 <template>
     <section class="w-full">
         <!-- Photo principale -->
-        <div
-            class="flex min-h-[470px] items-center justify-center overflow-hidden rounded-2xl border border-[#E4DED3] bg-[#F3F1EB] p-8">
+        <div class="flex items-center justify-center overflow-hidden rounded-2xl border border-[#E4DED3] bg-[#F3F1EB]"
+            :class="props.compact
+                ? 'h-[280px] p-4'
+                : 'min-h-[470px] p-8'
+                ">
             <!-- Une vraie photo existe -->
             <img v-if="photoAffichee" :src="`${baseURL}${photoAffichee.chemin}`"
                 :alt="`${timbre.titre} - ${faceSelectionnee.toLowerCase()}`"
-                class="max-h-[430px] max-w-full rounded-xl object-contain shadow-sm">
+                class="max-w-full rounded-xl object-contain shadow-sm" :class="props.compact
+                        ? 'max-h-[240px]'
+                        : 'max-h-[430px]'
+                    ">
 
             <!-- Aucune photo : représentation graphique du timbre -->
             <div v-else
